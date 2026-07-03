@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/*
+  Theme: auto (light/dark via prefers-color-scheme), one accent (viridian).
+  Radius system: containers rounded-2xl (16px), interactive elements rounded-full. No other radii.
+*/
+
+:root {
+  --surface: #fafafa;
+  --surface-2: #eff2f0;
+  --ink: #131715;
+  --ink-soft: #535e59;
+  --line: #dde3e0;
+  --accent: #0e6a52;
+  --accent-soft: #e2eee8;
+  --on-accent: #f4faf7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #0d1110;
+    --surface-2: #151b19;
+    --ink: #eef2f0;
+    --ink-soft: #9aa8a2;
+    --line: #28312d;
+    --accent: #3ab690;
+    --accent-soft: #122019;
+    --on-accent: #05231a;
+  }
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Hero entrance: CSS-only so it runs without JS and never blocks the LCP headline (h1 is not animated). */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-enter {
+    animation: hero-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .hero-enter-2 {
+    animation: hero-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+  }
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+}
